@@ -1,0 +1,38 @@
+name: Model Download Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-google-drive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install google-auth requests pyyaml
+
+      - name: Download model from Google Drive
+        env:
+          GOOGLE_DRIVE_CREDENTIALS: ${{ secrets.GOOGLE_DRIVE_CREDENTIALS }}
+        run: |
+          python scripts/download_model.py
+
+      - name: Extract model
+        run: |
+          mkdir -p models
+          unzip downloaded-model.zip -d models
+
+      - name: Verify extracted files
+        run: |
+          ls -la models
+          test -f models/config.json
+          test -f models/weights.txt
+
+      - name: Pipeline completed
+        run: echo "Model download pipeline successful!"
