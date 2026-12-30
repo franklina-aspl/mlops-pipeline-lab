@@ -1,0 +1,11 @@
+.git/
+.github/
+.venv/
+__pycache__/
+*.pyc
+*.zip
+*.zip.tmp
+sample-model/
+credentials.json
+service-account*.json
+.env
