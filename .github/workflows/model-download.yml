@@ -1,6 +1,8 @@
 name: Model Download Test
 
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -17,22 +19,27 @@ jobs:
         run: |
           python -m pip install google-auth requests pyyaml
 
+      - name: Check runner disk space
+        run: df -h
+
       - name: Download model from Google Drive
         env:
           GOOGLE_DRIVE_CREDENTIALS: ${{ secrets.GOOGLE_DRIVE_CREDENTIALS }}
         run: |
           python scripts/download_model.py
 
-      - name: Extract model
+      - name: Extract model and clean up archive
         run: |
           mkdir -p models
-          unzip downloaded-model.zip -d models
+          unzip -q downloaded-model.zip -d models
+          rm -f downloaded-model.zip
+          df -h
 
       - name: Verify extracted files
         run: |
-          ls -la models
+          ls -lh models
           test -f models/config.json
-          test -f models/weights.txt
+          find models -maxdepth 1 \( -name "*.safetensors" -o -name "*.bin" \) | grep -q .
 
       - name: Pipeline completed
         run: echo "Model download pipeline successful!"
