@@ -1,5 +1,5 @@
 storage_provider: google_drive
 model_name: test-model
 model_version: v1.0.0
-drive_file_id: "18EIbBBC9SxjcbS4MKTP78tt-LBWJFupv"
-checksum_sha256: "2C6FEB25FFE4F4228987F80A2802425F186BAF1F889D142B03382876BF385A0C"
+drive_file_id: "1DVBhsNu1Yg88V0XNjS45SOsei_D5YgGP"
+checksum_sha256: "bd2b2851de8c1e948bc52732e012d7d9edbd1033f1c54664b60dc6d5f3b31eea"
