@@ -1,7 +1,9 @@
-name: Model Download Test
+name: Model CI Pipeline
 
 on:
   pull_request:
+    branches: [main]
+  push:
     branches: [main]
   workflow_dispatch:
 
@@ -15,9 +17,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Install Python dependencies
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Python dependencies (CPU PyTorch)
         run: |
-          python -m pip install google-auth requests pyyaml
+          python -m pip install --upgrade pip
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python -m pip install -r requirements.txt
 
       - name: Check runner disk space
         run: df -h
@@ -41,5 +51,16 @@ jobs:
           test -f models/config.json
           find models -maxdepth 1 \( -name "*.safetensors" -o -name "*.bin" \) | grep -q .
 
+      - name: Run model and FastAPI smoke test
+        env:
+          PYTHONPATH: .
+        run: |
+          python scripts/smoke_test.py
+
+      - name: Build Docker image
+        run: |
+          docker build -t embedding-service:ci .
+          docker images embedding-service:ci
+
       - name: Pipeline completed
-        run: echo "Model download pipeline successful!"
+        run: echo "Phase 3 CI pipeline successful!"

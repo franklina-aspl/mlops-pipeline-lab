@@ -1,5 +1,5 @@
 storage_provider: google_drive
-model_name: test-model
-model_version: v1.0.0
+model_name: recalifix-bge-m3
+model_version: v5-calibrated
 drive_file_id: "1DVBhsNu1Yg88V0XNjS45SOsei_D5YgGP"
 checksum_sha256: "bd2b2851de8c1e948bc52732e012d7d9edbd1033f1c54664b60dc6d5f3b31eea"
